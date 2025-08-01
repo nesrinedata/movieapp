@@ -2,10 +2,7 @@ import React from 'react';
 import ReactStars from 'react-stars';
 
 function MovieCard({ movie }) {
-  const ratingChanged = (newRating) => {
-    console.log(`Rating for ${movie.title}:`, newRating);
-    // Tu peux ajouter ici une logique pour sauvegarder la note si besoin
-  };
+ 
 
   return (
     <div className="movie-card">
@@ -15,7 +12,7 @@ function MovieCard({ movie }) {
         <p>{movie.description}</p>
         <ReactStars
           count={5}
-          onChange={ratingChanged}
+          value={movie.rating}
           size={24}
           color2={'#ffd700'}
         />

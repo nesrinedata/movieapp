@@ -1,83 +1,111 @@
 import React, { useState } from 'react';
-import ReactStars from 'react-stars';
+import Button from 'react-bootstrap/Button';
+import Modal from 'react-bootstrap/Modal';
+import Form from 'react-bootstrap/Form';
 
-const AddMovie = ({ onAdd, onCancel }) => {
-  const [newMovie, setNewMovie] = useState({
-    title: '',
-    image: '',
-    rating: 0,
-    genre: '',
-  });
+function AddMovie({ movies, setmovies }) {
+    const [show, setShow] = useState(false);
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setNewMovie(prev => ({ ...prev, [name]: value }));
-  };
+    const handleClose = () => setShow(false);
+    const handleShow = () => setShow(true);
+    const [newmovie, setnewmovie] = useState({
+        name: "",
+        posterurl: "",
+        description: "",
+        rating: ""
+    });
 
-  const ratingChanged = (newRating) => {
-    setNewMovie(prev => ({ ...prev, rating: newRating }));
-  };
+    const handleadd = () => {
+        setmovies([...movies, newmovie]);
+    };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (newMovie.title && newMovie.image && newMovie.genre) {
-      onAdd(newMovie);
-      setNewMovie({ title: '', image: '', rating: 0, genre: '' });
-    } else {
-      alert('Veuillez remplir tous les champs.');
-    }
-  };
+    return (
+        <>
+            <div>
+                <Button
+                    variant="danger"
+                    onClick={handleShow}
+                    style={{
+                        backgroundColor: '#E50914',
+                        border: 'none',
+                        fontWeight: 'bold',
+                        padding: '10px 20px',
+                        borderRadius: '8px',
+                        boxShadow: '0 0 10px rgba(229, 9, 20, 0.4)',
+                    }}
+                >
+                    Add movies
+                </Button>
+            </div>
 
-  return (
-    <form onSubmit={handleSubmit} style={{ marginTop: '10px', backgroundColor: '#f8d7da', padding: '10px', borderRadius: '5px' }}>
-      <div>
-        <input
-          type="text"
-          name="title"
-          placeholder="Title"
-          value={newMovie.title}
-          onChange={handleInputChange}
-          required
-          style={{ marginRight: '10px', padding: '5px' }}
-        />
-        <input
-          type="text"
-          name="image"
-          placeholder="Image URL"
-          value={newMovie.image}
-          onChange={handleInputChange}
-          required
-          style={{ marginRight: '10px', padding: '5px' }}
-        />
-        <input
-          type="text"
-          name="genre"
-          placeholder="Genre"
-          value={newMovie.genre}
-          onChange={handleInputChange}
-          required
-          style={{ marginRight: '10px', padding: '5px' }}
-        />
-      </div>
-
-      <div style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <label>Rating: </label>
-        <ReactStars
-          count={5}
-          value={newMovie.rating}
-          onChange={ratingChanged}
-          size={20}
-          color2={'#ffd700'}
-        />
-        <button type="submit" style={{ padding: '6px 12px', backgroundColor: '#dc3545', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
-          Add Movie
-        </button>
-        <button type="button" onClick={onCancel} style={{ padding: '6px 12px', backgroundColor: '#6c757d', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
-          Cancel
-        </button>
-      </div>
-    </form>
-  );
-};
+            <Modal show={show} onHide={handleClose} centered contentClassName="bg-dark text-white rounded">
+                <Modal.Header closeButton closeVariant="white">
+                    <Modal.Title style={{ color: '#E50914', fontWeight: 'bold' }}>Add a Movie</Modal.Title>
+                </Modal.Header>
+                <Modal.Body>
+                    <Form>
+                        <Form.Group className="mb-3">
+                            <Form.Label> Movie Name</Form.Label>
+                            <Form.Control
+                                type="text"
+                                placeholder="Enter movie name"
+                                className="custom-input"
+                                onChange={(e) => setnewmovie({ ...newmovie, name: e.target.value })}
+                            />
+                        </Form.Group>
+                        <Form.Group className="mb-3">
+                            <Form.Label> Poster URL</Form.Label>
+                            <Form.Control
+                                type="text"
+                                placeholder="Enter image URL"
+                                className="custom-input"
+                                onChange={(e) => setnewmovie({ ...newmovie, posterurl: e.target.value })}
+                            />
+                        </Form.Group>
+                        <Form.Group className="mb-3">
+                            <Form.Label> Description</Form.Label>
+                            <Form.Control
+                                type="text"
+                                placeholder="Enter movie description"
+                                className="custom-input"
+                                onChange={(e) => setnewmovie({ ...newmovie, description: e.target.value })}
+                            />
+                        </Form.Group>
+                        <Form.Group className="mb-3">
+                            <Form.Label> Rating</Form.Label>
+                            <Form.Control
+                                type="number"
+                                min="0"
+                                max="5"
+                                placeholder="Enter movie rating"
+                                className="custom-input"
+                                onChange={(e) => setnewmovie({ ...newmovie, rating: e.target.value })}
+                            />
+                        </Form.Group>
+                    </Form>
+                </Modal.Body>
+                <Modal.Footer>
+                    <Button variant="secondary" onClick={handleClose}>
+                        Cancel
+                    </Button>
+                    <Button
+                        variant="danger"
+                        onClick={() => {
+                            handleadd();
+                            handleClose();
+                        }}
+                        style={{
+                            backgroundColor: '#E50914',
+                            border: 'none',
+                            fontWeight: 'bold',
+                        }}
+                    >
+                        Add
+                    </Button>
+                </Modal.Footer>
+            </Modal>
+        </>
+    );
+}
 
 export default AddMovie;

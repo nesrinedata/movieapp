@@ -6,22 +6,20 @@ import MovieList from './components/MovieList';
 import HeroVideo from './components/HeroVideo';
 import MovieFilter from './components/MovieFilter';
 import AddMovie from './components/Addmovie'; 
+import 'bootstrap/dist/css/bootstrap.min.css';
+
 
 import './App.css';
 
 
 function App() {
-  const [filterGenre, setFilterGenre] = useState('');
-  const [searchTerm, setSearchTerm] = useState('');
-  const [showAddForm, setShowAddForm] = useState(false); // 👈 nouveau
 
 
-  const [rating, setRating] = useState(0);
+const [text, settext] = useState("")
+  const [rate, setRate] = useState(0);
 
-  const handleFilterChange = (genre) => {
-    setFilterGenre(genre);
-  };
- const [movies, setMovies] = useState([
+
+ const [movies, setmovies] = useState([
   {
     id: 1,
     title: 'Inception',
@@ -215,50 +213,22 @@ function App() {
   }
 ]);
 
+  
 
-
-
- const filteredMovies = movies.filter((movie) =>
-    movie.title.toLowerCase().includes(searchTerm.toLowerCase()) &&
-    movie.rating >= rating &&
-    (filterGenre === '' || movie.genre === filterGenre)
-  );
-
-  // ✅ Ajouter un film
-  const handleAddMovie = (newMovie) => {
-    const newId = movies.length > 0 ? Math.max(...movies.map(m => m.id)) + 1 : 1;
-    setMovies([...movies, { ...newMovie, id: newId }]);
-  };
 
   return (
     <div className="App">
-      <Navbar
-        searchTerm={searchTerm}
-        setSearchTerm={setSearchTerm}
-        rating={rating}
-        setRating={setRating}
-        onAddClick={() => setShowAddForm(!showAddForm)} // 👈 nouveau
-      />
-
-      {/* ✅ Affichage conditionnel du formulaire */}
-      {showAddForm && (
-        <AddMovie
-          onAdd={(movie) => {
-            handleAddMovie(movie);
-            setShowAddForm(false);
-          }}
-          onCancel={() => setShowAddForm(false)}
-        />
-      )}
+      <Navbar   movies={movies} setmovies={setmovies} settext={settext}  setRate={setRate}/>
 
       <HeroVideo />
-      <MovieFilter onFilterChange={handleFilterChange} />
 
-      {rating === 5 ? (
+       <MovieList movies={movies} setmovies={setmovies} text={text} rate={rate}  />
+
+  {/* {rating === 5 ? (
         <TopRatedMovies />
       ) : (
-        <MovieList filterGenre={filterGenre} movies={filteredMovies} />
-      )}
+        <MovieList movies={movies} setmovies={setmovies} text={text} rating={rating}  />
+      )} */}
     </div>
   );
 }
