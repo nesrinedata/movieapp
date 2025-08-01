@@ -1,10 +1,12 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import ReactStars from 'react-stars';
 
 function MovieCard({ movie }) {
  
 
   return (
+    <Link to={`/trailer/${movie.title}`}style={{ textDecoration: 'none', color: 'black' }}>
     <div className="movie-card">
       <img src={movie.image} alt={movie.title} />
       <div className="movie-info">
@@ -18,6 +20,7 @@ function MovieCard({ movie }) {
         />
       </div>
     </div>
+    </Link>
   );
 }
 

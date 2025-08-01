@@ -10,6 +10,8 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 
 
 import './App.css';
+import Trailer from './components/Trailer';
+import { Route, Routes } from 'react-router-dom';
 
 
 function App() {
@@ -222,13 +224,12 @@ const [text, settext] = useState("")
 
       <HeroVideo />
 
-       <MovieList movies={movies} setmovies={setmovies} text={text} rate={rate}  />
+    
 
-  {/* {rating === 5 ? (
-        <TopRatedMovies />
-      ) : (
-        <MovieList movies={movies} setmovies={setmovies} text={text} rating={rating}  />
-      )} */}
+      <Routes>
+         <Route path="/" element={   <MovieList movies={movies} setmovies={setmovies} text={text} rate={rate}  />} />
+        <Route path="/trailer/:title" element={<Trailer movies={movies} />} />
+      </Routes>
     </div>
   );
 }
